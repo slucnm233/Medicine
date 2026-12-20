@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【修改为你的网站名称】- 医学健康科普与学术平台</title>
+    <style>
+                :root {
+            --primary: #165DFF;
+            --primary-light: #E8F3FF;
+            --success: #00B42A;
+            --warning: #FF7D00;
+            --text-main: #1D2129;
+            --text-secondary: #4E5969;
+            --text-light: #86909C;
+            --border: #E5E6EB;
+            --bg-gray: #F7F8FA;
+            --white: #FFFFFF;
+            --radius: 8px;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: var(--text-main);
+            background: var(--bg-gray);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0E42D2;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 2px 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .tag-journal {
+            background: #E8FFEA;
+            color: var(--success);
+        }
+
+        .tag-if {
+            background: #FFF0E8;
+            color: var(--warning);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title .more {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        /* ==================================================
+           ================== 头部 Header 样式 ==================
+           ================================================== */
+        header .navbar {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header .nav-content {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            height: 64px;
+        }
+
+        header .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            justify-self: start;
+        }
+
+        header .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        header .nav-menu {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        header .nav-menu li {
+            cursor: pointer;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        header .nav-menu li:hover,
+        header .nav-menu li.active {
+            color: var(--primary);
+        }
+
+        header .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            justify-self: end;
+        }
+
+        header .search-box {
+            justify-self: center;
+        }
+
+        header .search-box input {
+            width: 240px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        header .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        header .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+        }
+
+        header .user-dropdown {
+            position: absolute;
+            top: 44px;
+            right: 0;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 160px;
+            display: none;
+            overflow: hidden;
+        }
+
+        header .user-dropdown.show {
+            display: block;
+        }
+
+        header .user-dropdown a {
+            display: block;
+            padding: 10px 16px;
+            font-size: 14px;
+        }
+
+        header .user-dropdown a:hover {
+            background: var(--bg-gray);
+        }
+
+        /* ==================================================
+           ================== 主体 Main 通用样式 ==================
+           ================================================== */
+        main {
+            padding: 24px 0;
+            min-height: calc(100vh - 64px - 120px);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* 首页布局 */
+        .home-layout {
+            display: grid;
+            grid-template-columns: 75% 25%;
+            gap: 24px;
+        }
+
+        /* 分类卡片 */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 20px 12px;
+            border-radius: var(--radius);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 20px;
+        }
+
+        .category-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* 文章/论文卡片 */
+        .article-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .article-card, .paper-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            gap: 16px;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+
+        .article-card:hover, .paper-card:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .article-cover {
+            width: 160px;
+            height: 100px;
+            background: var(--primary-light);
+            border-radius: var(--radius);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 32px;
+        }
+
+        .article-info, .paper-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .article-title, .paper-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .article-desc, .paper-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .article-meta, .paper-meta {
+            font-size: 12px;
+            color: var(--text-light);
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* 侧边栏 */
+        .sidebar-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .rank-list {
+            list-style: none;
+        }
+
+        .rank-list li {
+            padding: 8px 0;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rank-list li:hover {
+            color: var(--primary);
+        }
+
+        .rank-num {
+            width: 20px;
+            height: 20px;
+            background: var(--bg-gray);
+            border-radius: 4px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .rank-list li:nth-child(1) .rank-num { background: #FF3B30; color: white; }
+        .rank-list li:nth-child(2) .rank-num { background: #FF9500; color: white; }
+        .rank-list li:nth-child(3) .rank-num { background: #FFCC00; color: white; }
+
+        /* 列表排序标签 */
+        .sort-tabs {
+            display: flex;
+            gap: 20px;
+        }
+
+        .sort-tab {
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-secondary);
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .sort-tab.active {
+            color: var(--primary);
+            border-color: var(--primary);
+            font-weight: 500;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .action-btn {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .action-btn:hover,
+        .action-btn.active {
+            color: var(--primary);
+        }
+
+        /* 收藏分组 */
+        .favorite-group + .favorite-group {
+            margin-top: 28px;
+        }
+
+        .favorite-group-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .favorite-empty {
+            padding: 20px 0;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* 文章/论文详情 */
+        .article-detail, .paper-detail {
+            background: white;
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        .article-detail-title, .paper-detail-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .article-detail-meta, .paper-detail-meta {
+            color: var(--text-light);
+            font-size: 13px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 24px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .article-body, .paper-body {
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        .article-body h3, .paper-body h3 {
+            margin: 20px 0 10px;
+            font-size: 18px;
+        }
+
+        .article-disclaimer, .paper-disclaimer {
+            margin-top: 32px;
+            padding: 16px;
+            background: #FFF7E8;
+            border-radius: var(--radius);
+            font-size: 13px;
+            color: var(--warning);
+        }
+
+        .keywords {
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .keywords strong {
+            color: var(--text-secondary);
+            margin-right: 8px;
+        }
+
+        /* 个人中心 */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+        }
+
+        .profile-sidebar {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .profile-header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 16px;
+        }
+
+        .profile-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 auto 10px;
+        }
+
+        .profile-name {
+            font-weight: 600;
+        }
+
+        .profile-menu {
+            list-style: none;
+        }
+
+        .profile-menu li {
+            padding: 10px 12px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .profile-menu li:hover,
+        .profile-menu li.active {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .profile-content {
+            background: white;
+            border-radius: var(--radius);
+            padding: 24px;
+            min-height: 400px;
+        }
+
+        .profile-section {
+            display: none;
+        }
+
+        .profile-section.active {
+            display: block;
+        }
+
+        .profile-section h3 {
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ==================================================
+           ================== 底部 Footer 样式 ==================
+           ================================================== */
+        footer {
+            background: white;
+            padding: 24px 0;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        footer .footer-content {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        footer .footer-links {
+            margin-bottom: 10px;
+        }
+
+        footer .footer-links a {
+            margin: 0 12px;
+            cursor: pointer;
+        }
+
+        footer .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* ==================================================
+           ================== 全局组件样式 ==================
+           ================================================== */
+        /* 登录注册模态框 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            width: 400px;
+            padding: 32px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 20px;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .tab-switch {
+            display: flex;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab-switch div {
+            flex: 1;
+            text-align: center;
+            padding-bottom: 10px;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .tab-switch div.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            font-weight: 500;
+        }
+
+        .form-panel {
+            display: none;
+        }
+
+        .form-panel.active {
+            display: block;
+        }
+
+        /* 全局提示框 */
+        .toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.75);
+            color: white;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            z-index: 300;
+            display: none;
+            font-size: 14px;
+        }
+
+        .toast.show {
+            display: block;
+            animation: fadeInOut 2s ease;
+        }
+
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translate(-50%, -10px); }
+            20% { opacity: 1; transform: translate(-50%, 0); }
+            80% { opacity: 1; transform: translate(-50%, 0); }
+            100% { opacity: 0; transform: translate(-50%, -10px); }
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 900px) {
+            .home-layout,
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+            .category-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            header .nav-menu {
+                display: none;
+            }
+            header .search-box input {
+                width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <header>
+        <div class="navbar">
+            <div class="container nav-content">
+                <div class="nav-left">
+                    <div class="logo" onclick="switchPage('home')" id="siteLogo">网站名称</div>
+                    <ul class="nav-menu">
+                        <li class="active" data-nav="home" onclick="switchPage('home')">首页</li>
+                        <li data-nav="science" onclick="switchPage('science')">医学科普</li>
+                        <li data-nav="paper" onclick="switchPage('paper')">学术论文</li>
+                    </ul>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="搜索科普/论文" id="globalSearch" onkeydown="handleSearch(event)">
+                </div>
+                <div class="nav-right">
+                    <div id="authArea">
+                        <button class="btn btn-primary" onclick="showAuthModal('login')">用户</button>
+                    </div>
+                    <div id="userArea" style="display: none;">
+                        <div class="user-avatar" id="userAvatar" onclick="toggleDropdown()">
+                            U
+                            <div class="user-dropdown" id="userDropdown">
+                                <a onclick="switchPage('profile')">个人中心</a>
+                                <a onclick="logout()">退出登录</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page active" id="page-home">
+            <div class="home-layout">
+                <div class="main-content">
+                    <div class="section-title">
+                        <span>科普分类</span>
+                        <span class="more" onclick="switchPage('science')">查看全部 →</span>
+                    </div>
+                    <div class="category-grid" id="homeCategoryGrid"></div>
+
+                    <div class="section-title">
+                        <span>精选科普</span>
+                        <span class="more" onclick="switchPage('science')">更多文章 →</span>
+                    </div>
+                    <div class="article-list" id="homeArticleList"></div>
+
+                    <div class="section-title" style="margin-top: 32px;">
+                        <span>最新论文</span>
+                        <span class="more" onclick="switchPage('paper')">更多论文 →</span>
+                    </div>
+                    <div class="article-list" id="homePaperList"></div>
+                </div>
+
+                <div class="sidebar">
+                    <div class="sidebar-card">
+                        <div class="sidebar-title">热门科普排行</div>
+                        <ul class="rank-list" id="hotArticleRank"></ul>
+                    </div>
+                    <div class="sidebar-card">
+                        <div class="sidebar-title">热门论文排行</div>
+                        <ul class="rank-list" id="hotPaperRank"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 科普列表页 -->
+        <div class="page" id="page-science">
+            <div class="section-title">
+                <span>医学科普分类</span>
+            </div>
+            <div class="category-grid" id="scienceCategoryGrid"></div>
+
+            <div class="section-title" style="margin-top: 32px;">
+                <span id="scienceListTitle">全部科普文章</span>
+            </div>
+            <div class="article-list" id="scienceArticleList"></div>
+        </div>
+
+        <!-- 科普详情页 -->
+        <div class="page" id="page-articleDetail">
+            <div class="article-detail" id="articleDetailContent"></div>
+        </div>
+
+        <!-- 学术论文列表页 -->
+        <div class="page" id="page-paper">
+            <div class="section-title">
+                <span>论文分类</span>
+            </div>
+            <div class="category-grid" id="paperCategoryGrid"></div>
+
+            <div class="section-title" style="margin-top: 32px;">
+                <span id="paperListTitle">全部学术论文</span>
+                <div class="sort-tabs">
+                    <div class="sort-tab active" onclick="sortPapers('latest')">最新发表</div>
+                    <div class="sort-tab" onclick="sortPapers('if')">影响因子</div>
+                    <div class="sort-tab" onclick="sortPapers('cited')">高被引</div>
+                </div>
+            </div>
+            <div class="article-list" id="paperList"></div>
+        </div>
+
+        <!-- 论文详情页 -->
+        <div class="page" id="page-paperDetail">
+            <div class="paper-detail" id="paperDetailContent"></div>
+        </div>
+
+        <!-- 个人中心页 -->
+        <div class="page" id="page-profile">
+            <div class="profile-layout">
+                <div class="profile-sidebar">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profileAvatar">U</div>
+                        <div class="profile-name" id="profileName">用户</div>
+                    </div>
+                    <ul class="profile-menu">
+                        <li class="active" onclick="switchProfileTab('myFavorites')">我的收藏</li>
+                        <li onclick="switchProfileTab('myInfo')">账号设置</li>
+                    </ul>
+                </div>
+                <div class="profile-content">
+                    <div class="profile-section active" id="tab-myFavorites">
+                        <h3>我的收藏</h3>
+                        <div id="myFavoriteList"></div>
+                    </div>
+                    <div class="profile-section" id="tab-myInfo">
+                        <h3>账号设置</h3>
+                        <div class="form-group">
+                            <label>昵称</label>
+                            <input type="text" id="editNickname">
+                        </div>
+                        <div class="form-group">
+                            <label>个人简介</label>
+                            <textarea id="editBio" rows="4" style="min-height: auto;"></textarea>
+                        </div>
+                        <button class="btn btn-primary" onclick="saveProfile()">保存修改</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-links">
+                <a>关于我们</a>
+                <a>免责声明</a>
+                <a>隐私政策</a>
+                <a>联系我们</a>
+                <a>用户协议</a>
+            </div>
+            <p id="footerText">© 2025 网站名称 仅供健康科普参考，不构成医疗诊疗建议 | 备案号：示例-XXXXXXX</p>
+        </div>
+    </footer>
+
+    <!-- 登录注册模态框 -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeAuthModal()">×</span>
+            <div class="modal-title">欢迎来到本站</div>
+            <div class="tab-switch">
+                <div class="active" id="tabLogin" onclick="switchAuthTab('login')">登录</div>
+                <div id="tabRegister" onclick="switchAuthTab('register')">注册</div>
+            </div>
+            
+            <!-- 登录表单 -->
+            <div class="form-panel active" id="panel-login">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="loginUsername" placeholder="请输入用户名">
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码">
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="handleLogin()">登录</button>
+            </div>
+
+            <!-- 注册表单 -->
+            <div class="form-panel" id="panel-register">
+                <div class="form-group">
+                    <label>设置用户名</label>
+                    <input type="text" id="regUsername" placeholder="4-16位字符">
+                </div>
+                <div class="form-group">
+                    <label>设置密码</label>
+                    <input type="password" id="regPassword" placeholder="6-20位字符">
+                </div>
+                <div class="form-group">
+                    <label>确认密码</label>
+                    <input type="password" id="regPassword2" placeholder="再次输入密码">
+                </div>
+                <div class="form-group">
+                    <label>昵称</label>
+                    <input type="text" id="regNickname" placeholder="显示给其他用户的名称">
+                </div>
+                <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="handleRegister()">注册</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全局提示框 -->
+    <div class="toast" id="toast"></div>
+
+
+    <script>
+        // 1. 站点基础信息
+        const siteConfig = {
+            siteName: "医知科普",
+            footer: "© 2025 医知科普 仅供健康科普参考，不构成医疗诊疗建议 | 备案号：示例-XXXXXXX"
+        };
+
+        // 2. 科普分类配置
+        const categories = [
+            { id: 'neike', name: '内科', icon: '🫀' },
+            { id: 'waike', name: '外科', icon: '🩺' },
+            { id: 'fuchan', name: '妇产科', icon: '🤰' },
+            { id: 'erke', name: '儿科', icon: '👶' },
+            { id: 'pifu', name: '皮肤科', icon: '🧴' },
+            { id: 'zhongyi', name: '中医科', icon: '🌿' },
+            { id: 'manbing', name: '慢病管理', icon: '📋' },
+            { id: 'jijiu', name: '急救常识', icon: '🚑' },
+            { id: 'yingyang', name: '营养健康', icon: '🥗' },
+            { id: 'xinli', name: '心理健康', icon: '🧠' }
+        ];
+
+        // 3. 论文分类配置
+        const paperCategories = [
+            { id: 'basic', name: '基础医学', icon: '🔬' },
+            { id: 'clinical', name: '临床医学', icon: '🏥' },
+            { id: 'public', name: '公共卫生', icon: '📊' },
+            { id: 'pharmacy', name: '药学研究', icon: '💊' },
+            { id: 'nursing', name: '护理学', icon: '👩‍⚕️' },
+            { id: 'tcm', name: '中医学', icon: '🌿' },
+            { id: 'stomatology', name: '口腔医学', icon: '🦷' },
+            { id: 'imaging', name: '医学影像', icon: '📷' }
+        ];
+
+        // 4. 默认科普文章模板
+        const defaultArticles = [
+            {
+                id: 1,
+                category: 'neike',
+                title: '请填写文章标题1',
+                desc: '请填写文章摘要，简要描述文章核心内容，会显示在列表页面。',
+                author: '医师姓名',
+                views: 1000,
+                date: '2025-01-01',
+                cover: '🫀',
+                content: `
+                    <h3>第一部分标题</h3>
+                    <p>请在这里填写正文内容。段落之间用p标签包裹，保持清晰分段。</p>
+                    <h3>第二部分标题</h3>
+                    <p>继续填写正文内容，支持换行、分段，重点内容可以加粗显示。</p>
+                    <h3>第三部分标题</h3>
+                    <p>最后一部分内容，文章结尾可以做总结提示。</p>
+                `
+            },
+            {
+                id: 2,
+                category: 'yingyang',
+                title: '请填写文章标题2',
+                desc: '请填写文章摘要，简要描述文章核心内容，会显示在列表页面。',
+                author: '医师姓名',
+                views: 800,
+                date: '2025-01-02',
+                cover: '🥗',
+                content: `
+                    <h3>第一部分标题</h3>
+                    <p>请在这里填写正文内容。</p>
+                    <h3>第二部分标题</h3>
+                    <p>继续填写正文内容。</p>
+                `
+            }
+        ];
+
+        // 6. 默认学术论文模板
+        const defaultPapers = [
+            {
+                id: 1,
+                category: 'clinical',
+                title: '示例论文标题：新型降压药物联合治疗原发性高血压的临床疗效观察',
+                authors: ['张三', '李四', '王五'],
+                journal: '中华心血管病杂志',
+                publishDate: '2024-12-15',
+                impactFactor: 5.23,
+                citedCount: 128,
+                doi: '10.3760/cma.j.cn112148-20240912-00789',
+                abstract: '目的 探讨新型降压药物联合方案对原发性高血压患者的临床疗效及安全性。方法 选取2022年1月至2023年12月本院收治的原发性高血压患者120例，随机分为观察组和对照组，各60例。对照组采用常规降压治疗，观察组在对照组基础上加用新型降压药物。比较两组治疗前后血压水平、血脂指标及不良反应发生率。结果 治疗后观察组收缩压、舒张压均显著低于对照组（P<0.05），血脂指标改善情况优于对照组。两组不良反应发生率无统计学差异。结论 新型降压药物联合治疗可有效控制原发性高血压患者血压水平，且安全性良好，值得临床推广应用。',
+                keywords: ['原发性高血压', '联合治疗', '降压药物', '临床疗效', '安全性'],
+                fullTextUrl: '#'
+            },
+            {
+                id: 2,
+                category: 'public',
+                title: '示例论文标题：某地区社区人群糖尿病患病率及危险因素调查研究',
+                authors: ['赵六', '钱七'],
+                journal: '中华流行病学杂志',
+                publishDate: '2024-11-20',
+                impactFactor: 6.87,
+                citedCount: 256,
+                doi: '10.3760/cma.j.cn112338-20240805-00652',
+                abstract: '目的 了解某地区社区成年人群糖尿病患病率及相关危险因素，为制定防控策略提供依据。方法 采用多阶段分层整群抽样方法，对该地区35~75岁常住居民进行问卷调查、体格检查和实验室检测。结果 共调查有效样本8652人，糖尿病患病率为12.35%，其中男性13.12%，女性11.68%。多因素Logistic回归分析显示，年龄、超重肥胖、高血压史、糖尿病家族史、缺乏运动、高盐高脂饮食是糖尿病的独立危险因素。结论 该地区社区人群糖尿病患病率处于较高水平，应针对重点危险因素开展综合干预措施。',
+                keywords: ['糖尿病', '患病率', '危险因素', '社区人群', '横断面调查'],
+                fullTextUrl: '#'
+            }
+        ];
+
+        // ==================================================
+        // ============== 【配置区结束，以下为业务逻辑】 ==============
+        // ==================================================
+
+        // 初始化站点信息
+        function initSiteInfo() {
+            document.title = siteConfig.siteName + ' - 医学健康科普与学术平台';
+            document.getElementById('siteLogo').textContent = siteConfig.siteName;
+            document.getElementById('footerText').textContent = siteConfig.footer;
+        }
+
+        // 全局状态管理
+        let currentUser = null;
+        let currentCategory = 'all';
+        let currentPaperCategory = 'all';
+        let currentPaperSort = 'latest';
+        let currentArticleId = null;
+        let currentPaperId = null;
+
+        // 数据初始化
+        function initData() {
+            if (!localStorage.getItem('yk_articles')) localStorage.setItem('yk_articles', JSON.stringify(defaultArticles));
+            if (!localStorage.getItem('yk_papers')) localStorage.setItem('yk_papers', JSON.stringify(defaultPapers));
+            if (!localStorage.getItem('yk_users')) localStorage.setItem('yk_users', JSON.stringify([]));
+            
+            const savedUser = localStorage.getItem('yk_currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateUserUI();
+            }
+            initSiteInfo();
+        }
+
+        // 数据读写工具
+        function getArticles() { return JSON.parse(localStorage.getItem('yk_articles') || '[]'); }
+        function getPapers() { return JSON.parse(localStorage.getItem('yk_papers') || '[]'); }
+        function getUsers() { return JSON.parse(localStorage.getItem('yk_users') || '[]'); }
+        function saveUsers(users) { localStorage.setItem('yk_users', JSON.stringify(users)); }
+
+        // 页面切换
+        function switchPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page-' + pageName).classList.add('active');
+            updateNavActive(pageName);
+
+            document.getElementById('userDropdown').classList.remove('show');
+
+            if (pageName === 'home') renderHome();
+            if (pageName === 'science') renderSciencePage();
+            if (pageName === 'paper') renderPaperPage();
+            if (pageName === 'profile') renderProfile();
+
+            window.scrollTo(0, 0);
+        }
+
+        function updateNavActive(pageName) {
+            const navMap = {
+                home: 'home',
+                science: 'science',
+                articleDetail: 'science',
+                paper: 'paper',
+                paperDetail: 'paper'
+            };
+            const activeNav = navMap[pageName];
+            document.querySelectorAll('[data-nav]').forEach(item => {
+                item.classList.toggle('active', item.dataset.nav === activeNav);
+            });
+        }
+
+        // 首页渲染
+        function renderHome() {
+            let categoryHtml = '';
+            categories.slice(0, 10).forEach(cat => {
+                categoryHtml += `
+                    <div class="category-card" onclick="goToCategory('${cat.id}')">
+                        <div class="category-icon">${cat.icon}</div>
+                        <div class="category-name">${cat.name}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('homeCategoryGrid').innerHTML = categoryHtml;
+
+            const articles = getArticles().slice(0, 4);
+            document.getElementById('homeArticleList').innerHTML = articles.map(renderArticleCard).join('');
+
+            const latestPapers = [...getPapers()]
+                .sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate))
+                .slice(0, 3);
+            document.getElementById('homePaperList').innerHTML = latestPapers.map(renderPaperCard).join('');
+
+            // 热门排行
+            const hotArticles = [...getArticles()].sort((a,b) => b.views - a.views).slice(0, 5);
+            let rankHtml = '';
+            hotArticles.forEach((art, i) => {
+                rankHtml += `<li onclick="openArticle(${art.id})"><span class="rank-num">${i+1}</span>${art.title}</li>`;
+            });
+            document.getElementById('hotArticleRank').innerHTML = rankHtml;
+
+            const hotPapers = [...getPapers()].sort((a,b) => b.citedCount - a.citedCount).slice(0, 5);
+            let paperRankHtml = '';
+            hotPapers.forEach((paper, i) => {
+                paperRankHtml += `<li onclick="openPaper(${paper.id})"><span class="rank-num">${i+1}</span>${paper.title}</li>`;
+            });
+            document.getElementById('hotPaperRank').innerHTML = paperRankHtml;
+        }
+
+        function renderArticleCard(art) {
+            const cat = categories.find(c => c.id === art.category);
+            return `
+                <div class="article-card" onclick="openArticle(${art.id})">
+                    <div class="article-cover">${art.cover}</div>
+                    <div class="article-info">
+                        <div>
+                            <div class="article-title">${art.title}</div>
+                            <div class="article-desc">${art.desc}</div>
+                        </div>
+                        <div class="article-meta">
+                            <span class="tag">${cat ? cat.name : '科普'}</span>
+                            <span>${art.author} 审核</span>
+                            <span>浏览 ${art.views}</span>
+                            <span>${art.date}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPaperCard(paper) {
+            const cat = paperCategories.find(c => c.id === paper.category);
+            return `
+                <div class="paper-card" onclick="openPaper(${paper.id})">
+                    <div class="paper-info">
+                        <div>
+                            <div class="paper-title">${paper.title}</div>
+                            <div class="paper-desc">${paper.authors.join(', ')}</div>
+                        </div>
+                        <div class="paper-meta">
+                            <span class="tag">${cat ? cat.name : '医学'}</span>
+                            <span class="tag tag-journal">${paper.journal}</span>
+                            <span class="tag tag-if">IF: ${paper.impactFactor}</span>
+                            <span>被引 ${paper.citedCount}</span>
+                            <span>${paper.publishDate}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // 科普模块
+        function renderSciencePage() {
+            let categoryHtml = '';
+            categories.forEach(cat => {
+                categoryHtml += `
+                    <div class="category-card" onclick="goToCategory('${cat.id}')">
+                        <div class="category-icon">${cat.icon}</div>
+                        <div class="category-name">${cat.name}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('scienceCategoryGrid').innerHTML = categoryHtml;
+            renderScienceList();
+        }
+
+        function goToCategory(catId) {
+            currentCategory = catId;
+            const cat = categories.find(c => c.id === catId);
+            document.getElementById('scienceListTitle').textContent = cat ? cat.name + ' - 科普文章' : '全部科普文章';
+            renderScienceList();
+            switchPage('science');
+        }
+
+        function renderScienceList() {
+            let articles = getArticles();
+            if (currentCategory !== 'all') articles = articles.filter(a => a.category === currentCategory);
+            let html = articles.length === 0 
+                ? '<p style="padding: 40px; text-align: center; color: var(--text-light);">暂无相关文章</p>'
+                : articles.map(art => renderArticleCard(art)).join('');
+            document.getElementById('scienceArticleList').innerHTML = html;
+        }
+
+        function openArticle(id) {
+            currentArticleId = id;
+            const art = getArticles().find(a => a.id === id);
+            if (!art) return;
+
+            const cat = categories.find(c => c.id === art.category);
+            const isFavorite = !!currentUser?.favorites?.articles?.includes(art.id);
+            const html = `
+                <div class="article-detail-title">${art.title}</div>
+                <div class="article-detail-meta">
+                    <span>分类：${cat ? cat.name : '科普'}</span>
+                    <span>审核医师：${art.author}</span>
+                    <span>发布时间：${art.date}</span>
+                    <span>浏览量：${art.views}</span>
+                </div>
+                <div class="article-body">${art.content}</div>
+                <div class="article-disclaimer">
+                    ⚠️ 免责声明：本站内容仅供健康科普与学术交流参考，不构成任何医疗诊疗建议，身体不适请及时前往正规医疗机构就诊。
+                </div>
+                <div class="detail-actions" style="margin-top: 20px;">
+                    <div class="action-btn" onclick="likeArticle(${art.id})">👍 点赞</div>
+                    <div class="action-btn ${isFavorite ? 'active' : ''}" onclick="favoriteArticle(${art.id})">⭐ ${isFavorite ? '已收藏' : '收藏'}</div>
+                    <div class="action-btn">🔗 分享</div>
+                </div>
+            `;
+            document.getElementById('articleDetailContent').innerHTML = html;
+            switchPage('articleDetail');
+        }
+
+        // 论文模块
+        function renderPaperPage() {
+            let categoryHtml = '';
+            paperCategories.forEach(cat => {
+                categoryHtml += `
+                    <div class="category-card" onclick="goToPaperCategory('${cat.id}')">
+                        <div class="category-icon">${cat.icon}</div>
+                        <div class="category-name">${cat.name}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('paperCategoryGrid').innerHTML = categoryHtml;
+            renderPaperList();
+        }
+
+        function goToPaperCategory(catId) {
+            currentPaperCategory = catId;
+            const cat = paperCategories.find(c => c.id === catId);
+            document.getElementById('paperListTitle').textContent = cat ? cat.name + ' - 学术论文' : '全部学术论文';
+            renderPaperList();
+            switchPage('paper');
+        }
+
+        function sortPapers(type) {
+            currentPaperSort = type;
+            document.querySelectorAll('#page-paper .sort-tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            renderPaperList();
+        }
+
+        function renderPaperList() {
+            let papers = getPapers();
+            if (currentPaperCategory !== 'all') papers = papers.filter(p => p.category === currentPaperCategory);
+
+            if (currentPaperSort === 'latest') papers.sort((a,b) => new Date(b.publishDate) - new Date(a.publishDate));
+            else if (currentPaperSort === 'if') papers.sort((a,b) => b.impactFactor - a.impactFactor);
+            else if (currentPaperSort === 'cited') papers.sort((a,b) => b.citedCount - a.citedCount);
+
+            const html = papers.length === 0
+                ? '<p style="padding: 40px; text-align: center; color: var(--text-light);">暂无相关论文</p>'
+                : papers.map(renderPaperCard).join('');
+            document.getElementById('paperList').innerHTML = html;
+        }
+
+        function openPaper(id) {
+            currentPaperId = id;
+            const paper = getPapers().find(p => p.id === id);
+            if (!paper) return;
+
+            const cat = paperCategories.find(c => c.id === paper.category);
+            const isFavorite = !!currentUser?.favorites?.papers?.includes(paper.id);
+            const html = `
+                <div class="paper-detail-title">${paper.title}</div>
+                <div class="paper-detail-meta">
+                    <span>分类：${cat ? cat.name : '医学'}</span>
+                    <span>期刊：${paper.journal}</span>
+                    <span>发表时间：${paper.publishDate}</span>
+                    <span>影响因子：${paper.impactFactor}</span>
+                    <span>被引次数：${paper.citedCount}</span>
+                </div>
+                <div class="paper-body">
+                    <h3>作者</h3>
+                    <p>${paper.authors.join(', ')}</p>
+                    <h3>摘要</h3>
+                    <p>${paper.abstract}</p>
+                    <div class="keywords">
+                        <strong>关键词：</strong>
+                        ${paper.keywords.join('；')}
+                    </div>
+                    <h3>DOI</h3>
+                    <p>${paper.doi}</p>
+                    ${paper.fullTextUrl ? `<p style="margin-top: 20px;"><a href="${paper.fullTextUrl}" target="_blank" class="btn btn-primary">查看全文</a></p>` : ''}
+                </div>
+                <div class="paper-disclaimer">
+                    ⚠️ 免责声明：本论文内容仅作学术交流参考，不构成任何医疗诊疗建议。临床诊疗请遵循专业医师指导，请勿仅凭论文内容自行用药或治疗。
+                </div>
+                <div class="detail-actions" style="margin-top: 20px;">
+                    <div class="action-btn" onclick="likePaper(${paper.id})">👍 点赞</div>
+                    <div class="action-btn ${isFavorite ? 'active' : ''}" onclick="favoritePaper(${paper.id})">⭐ ${isFavorite ? '已收藏' : '收藏'}</div>
+                    <div class="action-btn">🔗 分享</div>
+                </div>
+            `;
+            document.getElementById('paperDetailContent').innerHTML = html;
+            switchPage('paperDetail');
+        }
+
+        // 用户系统
+        function showAuthModal(type) {
+            document.getElementById('authModal').classList.add('show');
+            switchAuthTab(type);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.remove('show');
+        }
+
+        function switchAuthTab(type) {
+            document.querySelectorAll('.tab-switch div').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById('tab' + type.charAt(0).toUpperCase() + type.slice(1)).classList.add('active');
+            document.getElementById('panel-' + type).classList.add('active');
+        }
+
+        function handleRegister() {
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const password2 = document.getElementById('regPassword2').value;
+            const nickname = document.getElementById('regNickname').value.trim();
+
+            if (username.length < 4 || username.length > 16) { showToast('用户名长度4-16位'); return; }
+            if (password.length < 6) { showToast('密码至少6位'); return; }
+            if (password !== password2) { showToast('两次密码不一致'); return; }
+            if (!nickname) { showToast('请输入昵称'); return; }
+
+            const users = getUsers();
+            if (users.find(u => u.username === username)) { showToast('用户名已存在'); return; }
+
+            users.push({
+                id: Date.now(),
+                username, password, nickname,
+                bio: '',
+                favorites: { articles: [], papers: [] },
+                createTime: formatDateTime(new Date())
+            });
+            saveUsers(users);
+            showToast('注册成功，请登录');
+            switchAuthTab('login');
+        }
+
+        function handleLogin() {
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const user = getUsers().find(u => u.username === username && u.password === password);
+
+            if (!user) { showToast('用户名或密码错误'); return; }
+            currentUser = user;
+            localStorage.setItem('yk_currentUser', JSON.stringify(user));
+            updateUserUI();
+            closeAuthModal();
+            showToast('登录成功');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('yk_currentUser');
+            updateUserUI();
+            switchPage('home');
+            showToast('已退出登录');
+        }
+
+        function updateUserUI() {
+            if (currentUser) {
+                document.getElementById('authArea').style.display = 'none';
+                document.getElementById('userArea').style.display = 'block';
+                document.getElementById('userAvatar').textContent = currentUser.nickname.charAt(0);
+            } else {
+                document.getElementById('authArea').style.display = 'block';
+                document.getElementById('userArea').style.display = 'none';
+            }
+        }
+
+        function toggleDropdown() {
+            document.getElementById('userDropdown').classList.toggle('show');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.user-avatar')) {
+                document.getElementById('userDropdown').classList.remove('show');
+            }
+        });
+
+        // 个人中心
+        function renderProfile() {
+            if (!currentUser) { showToast('请先登录'); showAuthModal('login'); switchPage('home'); return; }
+
+            document.getElementById('profileAvatar').textContent = currentUser.nickname.charAt(0);
+            document.getElementById('profileName').textContent = currentUser.nickname;
+            document.getElementById('editNickname').value = currentUser.nickname;
+            document.getElementById('editBio').value = currentUser.bio || '';
+
+            renderMyFavorites();
+        }
+
+        function switchProfileTab(tab) {
+            document.querySelectorAll('.profile-menu li').forEach(li => li.classList.remove('active'));
+            document.querySelectorAll('.profile-section').forEach(s => s.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+            document.getElementById('tab-' + tab).classList.add('active');
+        }
+
+        function renderMyFavorites() {
+            const favoriteArticleIds = currentUser.favorites?.articles || [];
+            const favoritePaperIds = currentUser.favorites?.papers || [];
+            const articles = getArticles().filter(item => favoriteArticleIds.includes(item.id));
+            const papers = getPapers().filter(item => favoritePaperIds.includes(item.id));
+
+            if (articles.length === 0 && papers.length === 0) {
+                document.getElementById('myFavoriteList').innerHTML =
+                    '<div class="favorite-empty">暂无收藏的科普或论文</div>';
+                return;
+            }
+
+            document.getElementById('myFavoriteList').innerHTML = `
+                <div class="favorite-group">
+                    <div class="favorite-group-title">收藏的科普（${articles.length}）</div>
+                    <div class="article-list">
+                        ${articles.length
+                            ? articles.map(renderArticleCard).join('')
+                            : '<div class="favorite-empty">暂无收藏科普</div>'}
+                    </div>
+                </div>
+                <div class="favorite-group">
+                    <div class="favorite-group-title">收藏的论文（${papers.length}）</div>
+                    <div class="article-list">
+                        ${papers.length
+                            ? papers.map(renderPaperCard).join('')
+                            : '<div class="favorite-empty">暂无收藏论文</div>'}
+                    </div>
+                </div>
+            `;
+        }
+
+        function saveProfile() {
+            const nickname = document.getElementById('editNickname').value.trim();
+            const bio = document.getElementById('editBio').value.trim();
+            if (!nickname) { showToast('昵称不能为空'); return; }
+
+            currentUser.nickname = nickname;
+            currentUser.bio = bio;
+
+            const users = getUsers();
+            const index = users.findIndex(u => u.id === currentUser.id);
+            if (index !== -1) {
+                users[index] = currentUser;
+                saveUsers(users);
+            }
+            localStorage.setItem('yk_currentUser', JSON.stringify(currentUser));
+            updateUserUI();
+            renderProfile();
+            showToast('保存成功');
+        }
+
+        // 互动功能
+        function toggleFavorite(type, itemId) {
+            if (!currentUser) {
+                showToast('请先登录');
+                showAuthModal('login');
+                return null;
+            }
+
+            if (!currentUser.favorites) {
+                currentUser.favorites = { articles: [], papers: [] };
+            }
+            if (!Array.isArray(currentUser.favorites[type])) {
+                currentUser.favorites[type] = [];
+            }
+
+            const favoriteIds = currentUser.favorites[type];
+            const index = favoriteIds.indexOf(itemId);
+            const isAdded = index === -1;
+            if (isAdded) {
+                favoriteIds.push(itemId);
+            } else {
+                favoriteIds.splice(index, 1);
+            }
+
+            const users = getUsers();
+            const userIndex = users.findIndex(user => user.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                saveUsers(users);
+            }
+            localStorage.setItem('yk_currentUser', JSON.stringify(currentUser));
+            return isAdded;
+        }
+
+        function likeArticle(articleId) {
+            if (!currentUser) { showToast('请先登录'); showAuthModal('login'); return; }
+            showToast('点赞成功');
+        }
+
+        function favoriteArticle(articleId) {
+            const isAdded = toggleFavorite('articles', articleId);
+            if (isAdded === null) return;
+            showToast(isAdded ? '收藏成功' : '已取消收藏');
+            openArticle(articleId);
+        }
+
+        function likePaper(paperId) {
+            if (!currentUser) { showToast('请先登录'); showAuthModal('login'); return; }
+            showToast('点赞成功');
+        }
+
+        function favoritePaper(paperId) {
+            const isAdded = toggleFavorite('papers', paperId);
+            if (isAdded === null) return;
+            showToast(isAdded ? '收藏成功' : '已取消收藏');
+            openPaper(paperId);
+        }
+
+        // 全站搜索
+        function handleSearch(e) {
+            if (e.key !== 'Enter') return;
+            const keyword = document.getElementById('globalSearch').value.trim();
+            if (!keyword) return;
+            
+            const articles = getArticles().filter(a => a.title.includes(keyword) || a.desc.includes(keyword));
+            const papers = getPapers().filter(p => p.title.includes(keyword) || p.abstract.includes(keyword));
+            
+            currentCategory = 'all';
+            document.getElementById('scienceListTitle').textContent = `搜索结果：${keyword}（科普 ${articles.length} 篇，论文 ${papers.length} 篇）`;
+
+            if (articles.length === 0 && papers.length === 0) {
+                document.getElementById('scienceArticleList').innerHTML =
+                    '<p style="padding: 40px; text-align: center; color: var(--text-light);">未找到相关内容</p>';
+            } else {
+                document.getElementById('scienceArticleList').innerHTML = `
+                    ${articles.length ? `
+                        <div class="favorite-group">
+                            <div class="favorite-group-title">科普文章（${articles.length}）</div>
+                            <div class="article-list">${articles.map(renderArticleCard).join('')}</div>
+                        </div>
+                    ` : ''}
+                    ${papers.length ? `
+                        <div class="favorite-group">
+                            <div class="favorite-group-title">学术论文（${papers.length}）</div>
+                            <div class="article-list">${papers.map(renderPaperCard).join('')}</div>
+                        </div>
+                    ` : ''}
+                `;
+            }
+            switchPage('science');
+        }
+
+        // 工具函数
+        function formatDateTime(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            const h = String(date.getHours()).padStart(2, '0');
+            const min = String(date.getMinutes()).padStart(2, '0');
+            return `${y}-${m}-${d} ${h}:${min}`;
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // 页面初始化
+        initData();
+        renderHome();
+    </script>
+</body>
+</html>
